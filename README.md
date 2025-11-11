@@ -9,6 +9,8 @@ pip install shell-gpt
 ```
 By default, ShellGPT uses OpenAI's API and GPT-4 model. You'll need an API key, you can generate one [here](https://beta.openai.com/account/api-keys). You will be prompted for your key which will then be stored in `~/.config/shell_gpt/.sgptrc`. OpenAI API is not free of charge, please refer to the [OpenAI pricing](https://openai.com/pricing) for more information.
 
+**Note:** ShellGPT now supports multiple AI providers! You can use OpenAI models (GPT-4, GPT-4o), Anthropic models (Claude 3.5, Claude 3 Opus), or local models via Ollama/LiteLLM.
+
 ### Using Anthropic Claude Models
 ShellGPT now supports Anthropic's Claude models! To use Claude models:
 
@@ -259,7 +261,7 @@ sgpt --show-chat conversation_1
 ```
 
 ### REPL Mode  
-There is very handy REPL (read–eval–print loop) mode, which allows you to interactively chat with GPT models. To start a chat session in REPL mode, use the `--repl` option followed by a unique session name. You can also use "temp" as a session name to start a temporary REPL session. Note that `--chat` and `--repl` are using same underlying object, so you can use `--chat` to start a chat session and then pick it up with `--repl` to continue the conversation in REPL mode.
+There is very handy REPL (read–eval–print loop) mode, which allows you to interactively chat with AI models (GPT, Claude, etc.). To start a chat session in REPL mode, use the `--repl` option followed by a unique session name. You can also use "temp" as a session name to start a temporary REPL session. Note that `--chat` and `--repl` are using same underlying object, so you can use `--chat` to start a chat session and then pick it up with `--repl` to continue the conversation in REPL mode.
 
 <p align="center">
   <img src="https://s10.gifyu.com/images/repl-demo.gif" alt="gif">
@@ -314,8 +316,8 @@ The snippet of code you've provided is written in Python. It prompts the user...
 >>> Follow up questions...
 ```
 
-### Function calling  
-[Function calls](https://platform.openai.com/docs/guides/function-calling) is a powerful feature OpenAI provides. It allows LLM to execute functions in your system, which can be used to accomplish a variety of tasks. To install [default functions](https://github.com/TheR1D/shell_gpt/tree/main/sgpt/llm_functions/) run:
+### Function calling
+[Function calls](https://platform.openai.com/docs/guides/function-calling) is a powerful feature supported by modern LLMs (OpenAI, Anthropic, etc.). It allows the AI to execute functions in your system, which can be used to accomplish a variety of tasks. To install [default functions](https://github.com/TheR1D/shell_gpt/tree/main/sgpt/llm_functions/) run:
 ```shell
 sgpt --install-functions
 ```
@@ -398,14 +400,14 @@ sgpt --role json_generator "random: user, password, email, address"
 If the description of the role contains the words "APPLY MARKDOWN" (case sensitive), then chats will be displayed using markdown formatting unless it is explicitly turned off with `--no-md`.
 
 ### Request cache
-Control cache using `--cache` (default) and `--no-cache` options. This caching applies for all `sgpt` requests to OpenAI API:
+Control cache using `--cache` (default) and `--no-cache` options. This caching applies for all `sgpt` requests to the AI provider (OpenAI, Anthropic, etc.):
 ```shell
 sgpt "what are the colors of a rainbow"
 # -> The colors of a rainbow are red, orange, yellow, green, blue, indigo, and violet.
 ```
 Next time, same exact query will get results from local cache instantly. Note that `sgpt "what are the colors of a rainbow" --temperature 0.5` will make a new request, since we didn't provide `--temperature` (same applies to `--top-probability`) on previous request.
 
-This is just some examples of what we can do using OpenAI GPT models, I'm sure you will find it useful for your specific use cases.
+These are just some examples of what you can do with ShellGPT using various LLM providers (OpenAI, Anthropic, or local models). We're sure you'll find it useful for your specific use cases.
 
 ### Runtime configuration file
 You can setup some parameters in runtime configuration file `~/.config/shell_gpt/.sgptrc`:
@@ -426,7 +428,7 @@ CACHE_LENGTH=100
 CACHE_PATH=/tmp/shell_gpt/cache
 # Request timeout in seconds.
 REQUEST_TIMEOUT=60
-# Default OpenAI model to use.
+# Default model to use (OpenAI, Anthropic, or other compatible models).
 DEFAULT_MODEL=gpt-4o
 # Default color for shell and code completions.
 DEFAULT_COLOR=magenta
@@ -449,6 +451,8 @@ Possible options for `DEFAULT_COLOR`: black, red, green, yellow, blue, magenta, 
 Possible options for `CODE_THEME`: https://pygments.org/styles/
 
 ### Full list of arguments
+**Note:** The `--model` option accepts any OpenAI model (e.g., `gpt-4o`, `gpt-4-turbo`), Anthropic model (e.g., `claude-3-5-sonnet-20241022`, `claude-3-opus-20240229`), or LiteLLM-compatible model string.
+
 ```text
 ╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────────────╮
 │   prompt      [PROMPT]  The prompt to generate completions for.                                          │
