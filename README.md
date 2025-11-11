@@ -9,6 +9,36 @@ pip install shell-gpt
 ```
 By default, ShellGPT uses OpenAI's API and GPT-4 model. You'll need an API key, you can generate one [here](https://beta.openai.com/account/api-keys). You will be prompted for your key which will then be stored in `~/.config/shell_gpt/.sgptrc`. OpenAI API is not free of charge, please refer to the [OpenAI pricing](https://openai.com/pricing) for more information.
 
+### Using Anthropic Claude Models
+ShellGPT now supports Anthropic's Claude models! To use Claude models:
+
+1. Get an API key from [Anthropic Console](https://console.anthropic.com/)
+2. Set your API key as an environment variable or add it to your config file:
+   ```shell
+   export ANTHROPIC_API_KEY="your-api-key-here"
+   ```
+   Or add it to `~/.config/shell_gpt/.sgptrc`:
+   ```
+   ANTHROPIC_API_KEY=your-api-key-here
+   ```
+3. Use any Claude model by specifying it with the `--model` flag:
+   ```shell
+   sgpt --model claude-3-5-sonnet-20241022 "Explain quantum computing"
+   sgpt --model claude-3-opus-20240229 "Write a Python function to sort a list"
+   ```
+
+Available Claude models include:
+- `claude-3-5-sonnet-20241022` (recommended for most tasks)
+- `claude-3-5-haiku-20241022` (fast and cost-effective)
+- `claude-3-opus-20240229` (most capable)
+- `claude-3-sonnet-20240229`
+- `claude-3-haiku-20240307`
+
+You can set a Claude model as your default in the config file:
+```
+DEFAULT_MODEL=claude-3-5-sonnet-20241022
+```
+
 > [!TIP]
 > Alternatively, you can use locally hosted open source models which are available for free. To use local models, you will need to run your own LLM backend server such as [Ollama](https://github.com/ollama/ollama). To set up ShellGPT with Ollama, please follow this comprehensive [guide](https://github.com/TheR1D/shell_gpt/wiki/Ollama).
 >
@@ -380,8 +410,10 @@ This is just some examples of what we can do using OpenAI GPT models, I'm sure y
 ### Runtime configuration file
 You can setup some parameters in runtime configuration file `~/.config/shell_gpt/.sgptrc`:
 ```text
-# API key, also it is possible to define OPENAI_API_KEY env.
-OPENAI_API_KEY=your_api_key
+# OpenAI API key, also it is possible to define OPENAI_API_KEY env.
+OPENAI_API_KEY=your_openai_api_key
+# Anthropic API key for Claude models, also it is possible to define ANTHROPIC_API_KEY env.
+ANTHROPIC_API_KEY=your_anthropic_api_key
 # Base URL of the backend server. If "default" URL will be resolved based on --model.
 API_BASE_URL=default
 # Max amount of cached message per chat session.
